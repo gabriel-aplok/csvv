@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV Desk</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script type="module" src="viewer.mjs"></script>
+</head>
+<body>
+  <header class="app-bar">
+    <strong class="brand">CSV Desk</strong>
+    <div class="actions">
+      <button id="open" type="button">Open CSV</button>
+      <button id="download" class="primary" type="button" disabled>Download copy</button>
+      <input id="file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" hidden>
+    </div>
+  </header>
+  <main>
+    <section class="heading" aria-labelledby="filename">
+      <div class="eyebrow">LOCAL CSV EDITOR</div>
+      <h1 id="filename">Open a CSV file</h1>
+      <p id="status" role="status">CSV Desk does not upload your files.</p>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <section id="empty" class="empty" aria-labelledby="empty-title">
+      <h2 id="empty-title">Drop a CSV or TSV file here</h2>
+      <p>Or click Open CSV to browse.</p>
+    </section>
+    <section id="sheet" aria-label="CSV editor" hidden>
+      <div class="tools">
+        <label for="delimiter">Separator
+          <select id="delimiter">
+            <option value="">Auto detect</option>
+          </select>
+        </label>
+        <label><input id="header" type="checkbox" checked> First row is a header</label>
+        <button id="add" type="button">Add row</button>
+      </div>
+      <div class="viewport" tabindex="0" role="region" aria-label="CSV table">
+        <table aria-label="CSV cells" aria-describedby="instructions">
+          <thead id="head"></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </div>
+      <footer id="pagination" class="tools page-bar">
+        <span id="instructions">Select a cell to edit it.</span>
+        <div class="actions">
+          <button id="previous" type="button">Previous</button>
+          <span id="page" role="status"></span>
+          <button id="next" type="button">Next</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="cell-title">
+    <form method="dialog">
+      <h2 id="cell-title"><label for="cell-value">Edit cell</label></h2>
+      <textarea id="cell-value" rows="5" autofocus></textarea>
+      <div class="actions">
+        <button value="cancel">Cancel</button>
+        <button class="primary" value="apply">Apply</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

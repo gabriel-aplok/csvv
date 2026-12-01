@@ -1,0 +1,11 @@
+files/
+.env
+.env.*
+.ssh/
+*.key
+*.pem
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db
+Desktop.ini
